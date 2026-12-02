@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Cache Hydranium docs
+        uses: actions/cache@v4
+        with:
+          path: .cache/hydranium
+          key: hydranium-docs-${{ hashFiles('hydranium.ref') }}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # The live site sits under /emfcloud/; the crawl proves every link works there.
+      - run: node scripts/check.mjs --serve /emfcloud/

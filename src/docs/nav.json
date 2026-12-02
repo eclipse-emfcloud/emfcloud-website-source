@@ -1,0 +1,18 @@
+{
+  "modelhub": {
+    "title": "Model Hub",
+    "pages": [
+      { "file": "modelhub/index.md", "title": "Overview" },
+      { "file": "modelhub/model-hub-api.md", "title": "Model Hub API" },
+      { "file": "modelhub/contributions.md", "title": "Contributing modeling languages" },
+      { "file": "modelhub/form-editors.md", "title": "Form editors" },
+      { "file": "modelhub/diagram-editors.md", "title": "Diagram editors" }
+    ]
+  },
+  "modelserver": {
+    "title": "EMF Model Server",
+    "pages": [
+      { "file": "modelserver/index.md", "title": "Overview" }
+    ]
+  }
+}
