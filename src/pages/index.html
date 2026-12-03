@@ -9,7 +9,7 @@ nav: home
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero__text">
     <h1 id="hero-title">Modeling tools with diagrams, forms and text on one live model</h1>
-    <p class="lead">Open-source building blocks for modeling tools that run in VS Code, Eclipse Theia or any web app, on a server or entirely in the browser. Text, diagrams and forms edit one live model, and AI agents edit it through the same operations as people. The core component is Hydranium, one language server built on Langium that serves this model to every editor.</p>
+    <p class="lead">Open-source building blocks for modeling tools that run in VS Code, Eclipse Theia or any web app, on a server or entirely in the browser. Text, diagrams and forms edit one live model, and AI agents can work on it through the same API as the editors. The core component is Hydranium, one language server built on Langium that serves this model to every editor.</p>
   </div>
   <div class="hero__actions">
     <div class="btn-row">
@@ -82,7 +82,7 @@ nav: home
   <div class="grid one-model">
     <div class="prose" style="--span: 5">
       <h2 id="one-model">One model behind all editors</h2>
-      <p>Instead of having each editor keep its own copy of the model and complex syncing between them, Hydranium runs one language server that holds the live model. Text, diagram and form editors work on this one model, and so do agents and editors of your own.</p>
+      <p>Instead of having each editor keep its own copy of the model and complex syncing between them, Hydranium runs one language server that holds the live model. Text, diagram and form editors work on this one model, and so do the agents and editors you build on it.</p>
       <p>Each kind of editor connects through its own protocol: LSP for text, GLSP for diagrams, and a typed data API for forms, trees and generators. An edit made in one editor shows up in all the others.</p>
       <p>The model files stay the source of truth, so you review and merge them like code. A write based on an outdated version of a document fails with a conflict, so it cannot overwrite a newer change.</p>
       <p><a href="architecture/">How the shared model works</a></p>
