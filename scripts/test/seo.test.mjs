@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkSite, crawl, cssUrls, internalRefs } from '../check.mjs';
 import { buildSite, tempDir } from './helpers.mjs';
@@ -48,8 +49,8 @@ test('sitemap lists indexable pages only, with absolute URLs', async () => {
   assert.match(xml, /documentation\//);
 });
 
-test('robots.txt points at the sitemap', async () => {
-  assert.match(await read('robots.txt'), /^Sitemap: https:\/\/eclipse\.dev\/emfcloud\/sitemap\.xml$/m);
+test('no robots.txt: crawlers would never read one under /emfcloud/', () => {
+  assert.ok(!existsSync(join(outDir, 'robots.txt')));
 });
 
 test('home has one SoftwareSourceCode JSON-LD block', async () => {

@@ -10,7 +10,7 @@ import { includePartials, loadPartials } from './lib/partials.mjs';
 import { buildDocs } from './lib/docs.mjs';
 import { fetchHydraniumDocs } from './lib/hydranium.mjs';
 import { writeRedirects } from './lib/redirects.mjs';
-import { writeSeoFiles } from './lib/seo.mjs';
+import { writeSitemap } from './lib/seo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -160,7 +160,7 @@ export async function build({
   const renderShell = ({ data, body, outPath }) => renderTemplate(layout, pageVars({ data, body, outPath, siteUrl, layout }));
   pages.push(...(await buildDocs({ srcDir: SRC, outDir, hydraniumDocsDir: docsDir, ref, partials, renderShell })));
   pages.push(...(await writeRedirects(outDir)));
-  await writeSeoFiles(outDir, pages, siteUrl);
+  await writeSitemap(outDir, pages, siteUrl);
   const searchPages = search ? await indexSearch(outDir) : 0;
   return { pages, searchPages };
 }

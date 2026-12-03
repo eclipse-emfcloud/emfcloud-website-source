@@ -120,4 +120,4 @@ Video rules: new MP4s must be faststart, and a screen recording at 1280 px with 
 
 - Production: `.github/workflows/publish.yml` runs on every push to `master` (and manually). It builds with the Node version of `.nvmrc` and pushes the contents of `public/` to the [eclipse-emfcloud/emfcloud-website](https://github.com/eclipse-emfcloud/emfcloud-website) repository using the `GH_ACTION_TOKEN` secret. That repository serves eclipse.dev/emfcloud.
 - Pull requests: `.github/workflows/ci.yml` runs `npm ci`, `npm test`, `npm run build` and the crawl under the production base path (`node scripts/check.mjs --serve /emfcloud/`). Netlify builds a preview from `netlify.toml` (`npm run build`, publish `public`, Node from `.nvmrc`).
-- Canonical URLs, the sitemap and `robots.txt` use `https://eclipse.dev/emfcloud/` in every build, previews included.
+- Canonical URLs and the sitemap use `https://eclipse.dev/emfcloud/` in every build, previews included. The build writes no `robots.txt`: crawlers read it only at the root of a host, and the site lives under `/emfcloud/`. Submit `https://eclipse.dev/emfcloud/sitemap.xml` to the search engines' webmaster tools instead.

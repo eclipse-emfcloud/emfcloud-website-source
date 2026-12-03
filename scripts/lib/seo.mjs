@@ -13,11 +13,8 @@ export function sitemapXml(pages, siteUrl) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
-export function robotsTxt(siteUrl) {
-  return `User-agent: *\nAllow: /\n\nSitemap: ${canonicalUrl(siteUrl, 'sitemap.xml')}\n`;
-}
-
-export async function writeSeoFiles(outDir, pages, siteUrl) {
+// No robots.txt: crawlers read it only at the root of a host, and the site lives under
+// eclipse.dev/emfcloud/. The sitemap is submitted to the search engines directly.
+export async function writeSitemap(outDir, pages, siteUrl) {
   await writeFile(join(outDir, 'sitemap.xml'), sitemapXml(pages, siteUrl));
-  await writeFile(join(outDir, 'robots.txt'), robotsTxt(siteUrl));
 }
