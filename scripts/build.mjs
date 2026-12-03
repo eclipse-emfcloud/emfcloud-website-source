@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { copyFonts } from './lib/fonts.mjs';
+import { copyMermaid } from './lib/vendor.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { canonicalUrl, listFiles, rootPath } from './lib/paths.mjs';
 import { renderTemplate } from './lib/render.mjs';
@@ -105,6 +106,7 @@ async function copyAssets(outDir) {
   const assets = join(SRC, 'assets');
   if (existsSync(assets)) await cp(assets, join(outDir, 'assets'), { recursive: true });
   await copyFonts(join(outDir, 'assets', 'fonts'));
+  await copyMermaid(join(outDir, 'assets', 'vendor', 'mermaid'));
   // Browsers probe /favicon.ico; the rest of the icons are linked from assets/img/.
   await cp(join(assets, 'img', 'favicon.ico'), join(outDir, 'favicon.ico'));
   await cp(join(SRC, 'site.webmanifest'), join(outDir, 'site.webmanifest'));

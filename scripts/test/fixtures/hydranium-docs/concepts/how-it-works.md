@@ -13,3 +13,8 @@ A conflict happens when a write is stale.
 ```ts
 const x: number = 1; // comment
 ```
+
+```mermaid
+sequenceDiagram
+    Editor->>Store: didChange
+```

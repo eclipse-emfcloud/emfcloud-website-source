@@ -957,6 +957,19 @@ main:has(> .support-band:last-child) + .site-footer { margin-top: 0; border-top:
 .docs-content img[src$=".svg"] { background: #FFFFFF; padding: var(--space-3); }
 .docs-content .table-scroll { font-size: 0.94rem; }
 .docs-content .code-block pre { font-size: 0.84rem; }
+/* Mermaid diagrams drawn by diagrams.js, each followed by its folded source. */
+.mermaid-diagram {
+  margin-inline: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+  text-align: center;
+}
+.mermaid-diagram svg { max-width: 100%; height: auto; }
+.mermaid-source summary { cursor: pointer; width: fit-content; color: var(--muted); font-size: var(--step--1); }
+.mermaid-source[open] summary { margin-bottom: var(--space-2); }
 .docs-status { margin-top: var(--space-3); font-size: 0.94rem; }
 .docs-status .callout__title { margin-right: 0.25rem; }
 .docs-edit { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 0.9rem; max-width: var(--measure); }

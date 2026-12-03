@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { buildNav, rewriteDocLink } from '../lib/hydranium.mjs';
 import { CODE_THEMES, renderMarkdown, withStatusNote } from '../lib/docs.mjs';
 import { includePartials } from '../lib/partials.mjs';
@@ -73,6 +73,15 @@ test('renderMarkdown: title, toc with h2/h3 ids, dual-theme code, wrapped tables
   assert.ok(/<div class="table-scroll"[^>]*>\s*<table>/.test(html));
 });
 
+test('renderMarkdown: a Mermaid fence is a source block marked for diagrams.js', async () => {
+  const { html } = await renderMarkdown('```mermaid\nsequenceDiagram\n    A->>B: x < y\n```\n');
+  assert.ok(html.includes('<div class="code-block" data-mermaid>'));
+  assert.ok(html.includes('Mermaid diagram source'));
+  assert.ok(/A-(>|&gt;)(>|&gt;)B: x (&lt;|&#x3C;) y/.test(html), 'source kept, < escaped');
+  const { html: ts } = await renderMarkdown('```ts\nconst a = 1;\n```\n');
+  assert.ok(!ts.includes('data-mermaid'));
+});
+
 test('renderMarkdown: rewrites links and images through the given functions', async () => {
   const { html } = await renderMarkdown('[a](x.md) ![b](y.png)', {
     rewriteLink: (h) => 'L:' + h,
@@ -136,6 +145,31 @@ test('docs build: pages emitted, contributing docs never emitted, pages listed',
   assert.ok(!out.some((p) => p.includes('contributing')));
   const page = pages.find((p) => p.outPath === 'documentation/hydranium/concepts/how-it-works/index.html');
   assert.ok(page.title.includes('How it works'));
+});
+
+test('docs pages load diagrams.js, and the build ships Mermaid with every chunk its entry imports', async () => {
+  const { outDir } = await buildWithFixture();
+  const how = await readFile(join(outDir, 'documentation/hydranium/concepts/how-it-works/index.html'), 'utf8');
+  assert.ok(how.includes('<div class="code-block" data-mermaid>'), 'fixture diagram marked');
+  assert.ok(how.includes('<script type="module" src="../../../../assets/js/diagrams.js"></script>'));
+  // Every relative import in every shipped file resolves, and all of them are .js
+  // (servers do not all send a JavaScript MIME type for .mjs).
+  const vendor = join(outDir, 'assets/vendor/mermaid');
+  const files = ['mermaid.esm.min.js', ...(await readdir(join(vendor, 'chunks/mermaid.esm.min'))).map((f) => `chunks/mermaid.esm.min/${f}`)];
+  let imports = 0;
+  for (const f of files) {
+    assert.ok(f.endsWith('.js'), f);
+    const code = await readFile(join(vendor, f), 'utf8');
+    for (const [, spec] of code.matchAll(/(?:\bfrom|\bimport)\s*\(?"(\.\/[\w./-]+)"/g)) {
+      imports++;
+      assert.ok(spec.endsWith('.js') && existsSync(join(vendor, dirname(f), spec)), `${f} imports ${spec}`);
+    }
+  }
+  assert.ok(imports > 0);
+  assert.ok(existsSync(join(vendor, 'LICENSE')));
+  const diagramsJs = await readFile(join(outDir, 'assets/js/diagrams.js'), 'utf8');
+  const entry = diagramsJs.match(/import\('([^']+)'\)/)[1];
+  assert.ok(existsSync(join(outDir, 'assets/js', entry)), `diagrams.js imports ${entry}, which the build ships`);
 });
 
 test('docs page: layout, status note, edit link, toc, search, rewritten links', async () => {

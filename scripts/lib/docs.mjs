@@ -15,7 +15,8 @@ import {
 // The *-default GitHub themes: every token color passes 4.5:1 on the code surface
 // (#FFFFFF light, #16202F dark). The older github-light/github-dark do not.
 export const CODE_THEMES = { light: 'github-light-default', dark: 'github-dark-default' };
-// Labels for fences whose language is shown as source only.
+// Labels for fences that are not highlighted. A Mermaid block is also marked with
+// data-mermaid: assets/js/diagrams.js draws it in the browser and keeps the source as fallback.
 const SOURCE_ONLY = { mermaid: 'Mermaid diagram source' };
 // Title bar label per fence language (id or alias), e.g. ts -> TypeScript. The bar
 // also holds the copy button, so it never covers the first line of code.
@@ -41,10 +42,11 @@ const inlineText = (token) =>
 function codeBlock(hl, code, info) {
   let lang = (info || '').trim().split(/\s+/)[0].toLowerCase();
   const label = SOURCE_ONLY[lang] ?? (lang && lang !== 'text' ? LANGUAGE_NAMES[lang] ?? lang : '');
+  const marker = lang === 'mermaid' ? ' data-mermaid' : '';
   if (!lang || SOURCE_ONLY[lang] || !hl.getLoadedLanguages().includes(lang)) lang = 'text';
   const pre = hl.codeToHtml(code.replace(/\n$/, ''), { lang, themes: CODE_THEMES, defaultColor: false });
   const title = label ? `<p class="code-block__title">${escapeHtml(label)}</p>` : '';
-  return `<div class="code-block">${title}${pre}</div>\n`;
+  return `<div class="code-block"${marker}>${title}${pre}</div>\n`;
 }
 
 /**
