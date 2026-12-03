@@ -82,7 +82,7 @@ nav: architecture
         <li>Updates are whole documents. On very large models that limits throughput, and the docs list it as a known limitation.</li>
         <li>When a connection drops, its documents keep their unsaved text for <code>releaseGraceMs</code>. A client that reconnects under the same id in that window finds its edits.</li>
       </ul>
-      <p>Undo stays with each editor. A diagram operation edits a copy of the model, which is written once as one change, and undo through the GLSP command stack replays it. If another editor has changed the same field in the meantime, undo reports that step as skipped. Text undo belongs to the text editor.</p>
+      <p>Undo stays with each editor. A diagram operation edits a copy of the model, which is written once as one change, and undo and redo through the GLSP command stack revert and reapply that one change. If another editor has changed the same field in the meantime, undo reports that step as skipped. Text undo belongs to the text editor.</p>
     </div>
     <figure class="figure" style="--span: 7">
       <a class="figure__zoom" href="../assets/img/shots/demo-syntax-error.webp"><img src="../assets/img/shots/demo-syntax-error-crop.webp" width="1270" height="784" loading="lazy" decoding="async" alt="The order-flow demo with a syntax error at the end of the fulfillment.process text. Above it, the diagram shows the banner: Read-only: fulfillment.process has a syntax error. Fix it to edit the diagram again."><span class="visually-hidden"> (opens the full screenshot)</span></a>
