@@ -1,0 +1,13 @@
+{
+  "name": "EMF Cloud",
+  "short_name": "EMF Cloud",
+  "description": "Modeling tools for the web: Hydranium, Model Hub and the EMF Model Server.",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#1A70A3",
+  "background_color": "#F5F7FA",
+  "icons": [
+    { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/img/favicon-32x32.png", "sizes": "32x32", "type": "image/png" }
+  ]
+}

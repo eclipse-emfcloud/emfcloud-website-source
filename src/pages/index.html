@@ -1,0 +1,279 @@
+<!---
+title: Modeling tools for VS Code, Theia and the browser
+description: Open-source building blocks for domain-specific modeling tools: Langium text, GLSP diagrams and forms on one live model, in VS Code, Theia or the browser.
+nav: home
+--->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Hydranium","alternateName":"EMF Cloud Hydranium","description":"Text, diagrams and forms on one live model, for modeling languages built on Langium. Runs in VS Code, Eclipse Theia or the browser.","url":"https://eclipse.dev/emfcloud/","codeRepository":"https://github.com/eclipse-emfcloud/hydranium","license":"https://opensource.org/license/mit","programmingLanguage":"TypeScript","runtimePlatform":"Node.js 22","isPartOf":{"@type":"SoftwareSourceCode","name":"EMF Cloud","codeRepository":"https://github.com/eclipse-emfcloud"},"publisher":{"@type":"Organization","name":"Eclipse Foundation","url":"https://www.eclipse.org/"}}
+</script>
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <h1 id="hero-title">Modeling tools with diagrams, forms and text on one live model</h1>
+    <p class="lead">Open-source building blocks for modeling tools that run in VS Code, Eclipse Theia or any web app, on a server or entirely in the browser. Text, diagrams and forms edit one live model, and AI agents can work on it through the same API as the editors. The core component is Hydranium, one language server built on Langium that serves this model to every editor.</p>
+  </div>
+  <div class="hero__actions">
+    <div class="btn-row">
+      <a class="btn" href="https://eclipse-emfcloud.github.io/hydranium/">Open the live demo</a>
+      <a class="btn btn--secondary" href="documentation/hydranium/adopting/getting-started/">Get started</a>
+      <a class="btn btn--secondary" href="support/">Get Support</a>
+    </div>
+    <div class="code-block hero__cli"><pre><code>npx @hydranium/cli init</code></pre></div>
+    <p class="hero__status muted">EMF Cloud is open source and an Eclipse Foundation project, developed by EclipseSource, CrossBreeze and other contributors on <a href="https://github.com/eclipse-emfcloud">GitHub</a>. Hydranium is MIT licensed, the other EMF Cloud components EPL-2.0 or MIT.</p>
+  </div>
+
+  <figure class="sync" data-names="Pick PickItems PickAndPack" aria-label="One process model shown as text, as a diagram and as a form">
+    <div class="sync__window">
+      <a class="btn sync__open" href="https://eclipse-emfcloud.github.io/hydranium/" tabindex="-1" aria-hidden="true">Open the live demo</a>
+      <div class="sync__pane sync__pane--text">
+        <p class="sync__head"><span class="sync__file sync__file--path">orders/fulfillment.process</span> <span class="sync__via">text over LSP</span></p>
+        <pre class="sync__code" tabindex="0" role="region" aria-label="fulfillment.process, text view"><code><span class="line"><span class="k">process</span> <span class="n">Fulfillment</span> <span class="k">for</span> <span class="r">Order</span> {</span><span class="line">  <span class="k">task</span> <span class="n">Pay</span> <span class="k">writes</span> <span class="r">Order.status</span> = <span class="v">PAID</span></span><span class="line">  <span class="k">gateway</span> <span class="n">PaymentOk</span></span><span class="line">    yes -&gt; <span class="r" data-sync="name">PickItems</span></span><span class="line">    no -&gt; <span class="r">Cancel</span></span><span class="line is-current">  <span class="k">task</span> <span class="n" data-sync="name">PickItems</span> <span class="k">reads</span> <span class="r">Order.lines</span></span><span class="line">  <span class="k">task</span> <span class="n">Ship</span> <span class="k">writes</span> <span class="r">Order.status</span> = <span class="v">SHIPPED</span></span><span class="line">  <span class="k">task</span> <span class="n">Cancel</span> <span class="k">writes</span> <span class="r">Order.status</span> = <span class="v">CANCELLED</span></span><span class="line">  <span class="k">transition</span> <span class="r">Pay</span> -&gt; <span class="r">PaymentOk</span></span><span class="line" data-edge>  <span class="k">transition</span> <span class="r" data-sync="name">PickItems</span> -&gt; <span class="r">Ship</span></span><span class="line">}</span></code></pre>
+      </div>
+      <div class="sync__pane sync__pane--diagram">
+        <p class="sync__head"><span class="sync__file">Diagram</span> <span class="sync__via">GLSP</span></p>
+        <div class="sync__stage">
+        <div class="sync__canvas">
+        <svg class="sync__svg" viewBox="0 0 420 214" width="420" height="214" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="sync-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sync__arrowhead" d="M0 0 L10 5 L0 10 z"/></marker>
+          </defs>
+          <g class="sync__edges">
+            <line x1="120" y1="42" x2="156" y2="42" marker-end="url(#sync-arrow)"/>
+            <line class="is-branch" x1="254" y1="42" x2="299" y2="42" marker-end="url(#sync-arrow)"/>
+            <line class="is-branch" x1="205" y1="69" x2="205" y2="149" marker-end="url(#sync-arrow)"/>
+            <line data-edge x1="265" y1="172" x2="299" y2="172" marker-end="url(#sync-arrow)"/>
+            <text x="266" y="35">no</text>
+            <text x="212" y="114">yes</text>
+          </g>
+          <g class="sync__node"><rect x="10" y="20" width="110" height="44" rx="3"/><text x="22" y="47">Pay</text></g>
+          <g class="sync__node sync__node--gateway"><polygon points="156,42 205,16 254,42 205,68"/><text x="205" y="46" text-anchor="middle">PaymentOk</text></g>
+          <g class="sync__node"><rect x="300" y="20" width="110" height="44" rx="3"/><text x="312" y="47">Cancel</text></g>
+          <g class="sync__node is-selected"><rect data-sync-mark x="145" y="150" width="120" height="44" rx="3"/>
+            <rect class="sync__handle" x="142" y="147" width="6" height="6"/><rect class="sync__handle" x="262" y="147" width="6" height="6"/><rect class="sync__handle" x="142" y="191" width="6" height="6"/><rect class="sync__handle" x="262" y="191" width="6" height="6"/></g>
+          <g class="sync__node"><rect x="300" y="150" width="110" height="44" rx="3"/><text x="312" y="177">Ship</text></g>
+        </svg>
+        <label for="sync-name" class="visually-hidden">Task name (diagram label)</label>
+        <input id="sync-name" class="sync__label-edit" type="text" value="PickItems" maxlength="16" spellcheck="false" autocomplete="off" readonly aria-describedby="sync-name-hint sync-name-error">
+        </div>
+        </div>
+        <div class="sync__status">
+          <p class="sync__hint" id="sync-name-hint" hidden>Click or tap the selected label to rename the task.</p>
+          <p class="sync__error" id="sync-name-error" hidden>Use letters, digits and _, starting with a letter.</p>
+        </div>
+      </div>
+      <div class="sync__pane sync__pane--form">
+        <p class="sync__head"><span class="sync__file">Properties</span> <span class="sync__via">data API</span></p>
+        <div class="sync__form">
+          <p class="sync__type">Task</p>
+          <dl class="sync__props">
+            <dt>Name</dt><dd data-sync="name">PickItems</dd>
+            <dt>Effect</dt><dd><code>reads Order.lines</code></dd>
+            <dt>From</dt><dd>PaymentOk (yes)</dd>
+            <dt>To</dt><dd data-edge-target>Ship</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <figcaption>The text editor, the diagram and the form show the same task. Rename it in the diagram label, and the text and the form follow. <button class="sync__play" type="button" hidden>Pause animation</button></figcaption>
+  </figure>
+  <script src="assets/js/hero.js"></script>
+</section>
+
+<section class="section wrap" aria-labelledby="one-model">
+  <div class="grid one-model">
+    <div class="prose" style="--span: 5">
+      <h2 id="one-model">One model behind all editors</h2>
+      <p>Instead of having each editor keep its own copy of the model and complex syncing between them, Hydranium runs one language server that holds the live model. Text, diagram and form editors work on this one model, and so do the agents and editors you build on it.</p>
+      <p>Each kind of editor connects through its own protocol: LSP for text, GLSP for diagrams, and a typed data API for forms, trees and generators. An edit made in one editor shows up in all the others.</p>
+      <p>The model files stay the source of truth, so you review and merge them like code. A write based on an outdated version of a document fails with a conflict, so it cannot overwrite a newer change.</p>
+      <p><a href="architecture/">How the shared model works</a></p>
+    </div>
+    <figure class="figure one-model__figure" style="--span: 7">
+      <div class="sch-scroll" tabindex="0" role="region" aria-label="Editors and language server figure, scrolls sideways on small screens">
+      <svg class="sch" viewBox="0 0 640 392" width="640" height="392" role="img" aria-labelledby="om-title">
+        <title id="om-title">VS Code, Eclipse Theia or your web app host a text editor, a diagram editor, a form-based editor and custom editors or agents. All of them connect to one Hydranium language server that manages the model, which reads and writes the model files.</title>
+        <defs>
+          <marker id="om-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sch__tip" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="sch__host" x="8" y="8" width="624" height="164" rx="6"/>
+        <rect class="sch__chip" x="24" y="22" width="92" height="28" rx="14"/><text class="sch__chip-text" x="70" y="41" text-anchor="middle">VS Code</text>
+        <rect class="sch__chip" x="124" y="22" width="122" height="28" rx="14"/><text class="sch__chip-text" x="185" y="41" text-anchor="middle">Eclipse Theia</text>
+        <rect class="sch__chip" x="254" y="22" width="122" height="28" rx="14"/><text class="sch__chip-text" x="315" y="41" text-anchor="middle">Your web app</text>
+
+        <rect class="sch__editor" x="24" y="66" width="140" height="88" rx="4"/>
+        <text class="sch__b" x="38" y="96">Text editor</text>
+        <text class="sch__s" x="38" y="120">LSP</text>
+        <rect class="sch__editor" x="176" y="66" width="140" height="88" rx="4"/>
+        <text class="sch__b" x="190" y="96">Diagram editor</text>
+        <text class="sch__s" x="190" y="120">GLSP or any</text>
+        <text class="sch__s" x="190" y="138">diagram library</text>
+        <rect class="sch__editor" x="328" y="66" width="140" height="88" rx="4"/>
+        <text class="sch__b" x="342" y="96">Form editor</text>
+        <text class="sch__s" x="342" y="120">data API</text>
+        <rect class="sch__editor sch__editor--custom" x="480" y="66" width="136" height="88" rx="4"/>
+        <text class="sch__b" x="494" y="96">Custom editor</text>
+        <text class="sch__s" x="494" y="120">agent, MCP or</text>
+        <text class="sch__s" x="494" y="138">own protocol</text>
+
+        <g class="sch__edge">
+          <line x1="94" y1="156" x2="94" y2="214" marker-start="url(#om-tip)" marker-end="url(#om-tip)"/>
+          <line x1="246" y1="156" x2="246" y2="214" marker-start="url(#om-tip)" marker-end="url(#om-tip)"/>
+          <line x1="398" y1="156" x2="398" y2="214" marker-start="url(#om-tip)" marker-end="url(#om-tip)"/>
+          <line x1="548" y1="156" x2="548" y2="214" marker-start="url(#om-tip)" marker-end="url(#om-tip)"/>
+        </g>
+
+        <rect class="sch__server" x="8" y="216" width="624" height="84" rx="6"/>
+        <text class="sch__b" x="28" y="248">Hydranium language server</text>
+        <text class="sch__s" x="28" y="274">Model management: one live model for all editors, with parsing,</text>
+        <text class="sch__s" x="28" y="292">cross-references, validation and conflict checks</text>
+
+        <g class="sch__edge"><line x1="320" y1="302" x2="320" y2="334" marker-start="url(#om-tip)" marker-end="url(#om-tip)"/></g>
+        <rect class="sch__files" x="200" y="336" width="240" height="48" rx="4"/>
+        <text class="sch__b" x="320" y="358" text-anchor="middle">Model files</text>
+        <text class="sch__s" x="320" y="376" text-anchor="middle">on disk or in IndexedDB</text>
+      </svg>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="define">
+  <div class="prose define__intro">
+    <h2 id="define">Write a grammar, get the language infrastructure</h2>
+    <p>You describe your language in a Langium grammar, and Langium generates TypeScript types for its AST. This AST is your metamodel: the model structure that all editors operate on and that agents reason about. Hydranium builds the shared workspace for all editors on top of it.</p>
+  </div>
+  <div class="define">
+    <div class="define__left">
+    <div class="code-block">
+      <p class="code-block__title">process.langium (excerpt)</p>
+      <pre><code><span class="k">entry</span> <span class="n">ProcessModel</span>:
+    <span class="s">'process'</span> name=ID <span class="s">'for'</span> subject=[<span class="r">Entity</span>:ID] <span class="s">'{'</span>
+        (nodes+=FlowNode | transitions+=Transition)*
+    <span class="s">'}'</span>;
+
+<span class="n">FlowNode</span>:
+    Task | Gateway;
+
+<span class="n">Task</span>:
+    <span class="s">'task'</span> name=ID (effects+=Effect)*;
+
+<span class="c">// … Gateway, Effect, Write, Read, Branch</span>
+
+<span class="n">Transition</span>:
+    <span class="s">'transition'</span> source=[<span class="r">FlowNode</span>:ID] <span class="s">'-&gt;'</span> target=[<span class="r">FlowNode</span>:ID];</code></pre>
+    </div>
+    <p class="define__note">The grammar does not have to be a language people type. It can be a generic syntax such as YAML that only serves as the file format, when you mainly want Langium's index to manage cross-references. <a href="architecture/#files">More on file formats</a></p>
+    </div>
+    <div class="define__right">
+    <div class="code-block define__type">
+      <p class="code-block__title">generated/ast.ts</p>
+      <pre><code><span class="k">export interface</span> <span class="n">Transition</span> <span class="k">extends</span> langium.AstNode {
+    <span class="k">readonly</span> $container: <span class="r">ProcessModel</span>;
+    <span class="k">readonly</span> $type: <span class="s">'Transition'</span>;
+    source: langium.Reference&lt;<span class="r">FlowNode</span>&gt;;
+    target: langium.Reference&lt;<span class="r">FlowNode</span>&gt;;
+}</code></pre>
+    </div>
+    <div class="prose define__get">
+      <h3>What you get from it</h3>
+      <ul>
+        <li>A parser, and a serializer that writes diagram and form edits back as text</li>
+        <li>Cross-file references, scoping and a workspace index</li>
+        <li>Validation rules that run on the shared model</li>
+        <li>A typed transfer model for clients, from <code>hydranium-cli generate-transfer-model</code></li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="editors">
+  <h2 id="editors">Text, diagram and form editors on one model</h2>
+  <div class="editors">
+    <div class="editors__row">
+      <div class="prose">
+        <h3>Feature-rich text editing</h3>
+        <p>Any LSP client works, for example Monaco in the browser or the editors in VS Code and Theia. Completion, hover and validation come from the language server.</p>
+      </div>
+      <figure class="figure">
+        <a class="figure__zoom" href="assets/img/shots/demo-validation.webp"><img src="assets/img/shots/demo-validation-crop.webp" width="940" height="408" loading="lazy" decoding="async" alt="The fulfillment.process text in the order-flow demo after typing reads Order.ids: a red squiggle under ids and the hover message Could not resolve reference to Field named ids."><span class="visually-hidden"> (opens the full screenshot)</span></a>
+        <figcaption>A reference that does not resolve, typed into the text editor of the live demo.</figcaption>
+      </figure>
+    </div>
+    <div class="editors__row editors__row--flip">
+      <div class="prose">
+        <h3>Diagram editors</h3>
+        <p>Use the diagram library that fits your tool. Eclipse GLSP has its own head on the server, and a library such as React Flow works on the data API. In the demo, node positions live in a separate <code>.layout</code> file, so the <code>.process</code> file holds only the semantics.</p>
+      </div>
+      <figure class="figure">
+        <a class="figure__zoom" href="assets/img/shots/demo-rename-diagram.webp"><img src="assets/img/shots/demo-rename-diagram-crop.webp" width="1317" height="955" loading="lazy" decoding="async" alt="A task renamed to PickItems in the diagram label. The process text below now uses PickItems in the task, the gateway branch and the transition, and the layout file names the node PickItems."><span class="visually-hidden"> (opens the full screenshot)</span></a>
+        <figcaption>Renaming a task in the diagram rewrites the task, the gateway branch and the transition in the text, and the node in the layout file.</figcaption>
+      </figure>
+    </div>
+    <div class="editors__row">
+      <div class="prose">
+        <h3>Forms</h3>
+        <p>The data API is a typed data source like any other. Connecting JSON Forms, plain React or Vue to it is ordinary application code. In the demo, the properties form edits the process name and subject.</p>
+      </div>
+      <figure class="figure">
+        <a class="figure__zoom" href="assets/img/shots/demo-rename-form.webp"><img src="assets/img/shots/demo-rename-form-crop.webp" width="1300" height="380" loading="lazy" decoding="async" alt="The properties form of returns.process with CustomerReturns typed into the name field. The text beside it now reads process CustomerReturns for Order."><span class="visually-hidden"> (opens the full screenshot)</span></a>
+        <figcaption>A name typed into the form, written back into the process text.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="runs">
+  <div class="prose">
+    <h2 id="runs">Where it runs</h2>
+    <p>The same language server runs as a Node process for VS Code and Theia, or in a web worker for a browser-only app with no backend. For desktop, ship Theia as an Electron app.</p>
+    <p>The <a href="https://eclipse-emfcloud.github.io/hydranium/">live demo</a> runs completely in your browser on GitHub Pages. The language server sits in a web worker and the files in IndexedDB.</p>
+  </div>
+  <figure class="figure runs__figure">
+    <a class="figure__zoom" href="assets/img/shots/demo-workbench-light.webp"><picture>
+      <source srcset="assets/img/shots/demo-workbench-dark.webp" media="(prefers-color-scheme: dark)" data-theme-variant="dark">
+      <img src="assets/img/shots/demo-workbench-light.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="The order-flow demo workbench in a browser: workspace and properties form on the left, the orders.domain text, the process diagram with its process and layout texts, the server log and the problems list.">
+    </picture><span class="visually-hidden"> (opens the full screenshot)</span></a>
+    <figcaption>The order-flow demo: text, diagram and form editors on one workspace, with the server log of the web worker below.</figcaption>
+  </figure>
+</section>
+
+<section class="section wrap" aria-labelledby="ai">
+  <div class="grid">
+    <div class="prose" style="--span: 5">
+      <h2 id="ai">Agents use the same model</h2>
+      <p>An agent that edits a model needs exact answers, for example which references resolve and which documents fail validation.</p>
+      <p><code>hydranium-cli</code> validates a workspace and reads or writes documents through the data API, with JSON output that coding agents such as Claude Code or Codex can parse. For domain tasks, you add MCP tools on the typed data API, and for diagrams, Eclipse GLSP ships an MCP server.</p>
+      <p><a href="ai/">CLI, skills and MCP in detail</a></p>
+    </div>
+    <figure class="figure" style="--span: 7">
+      <video controls muted playsinline preload="none" width="1600" height="900" poster="assets/img/shots/ocx-autosar-poster.webp" aria-describedby="ai-video-caption">
+        <source src="assets/video/ocx-autosar.mp4" type="video/mp4">
+        <a href="assets/video/ocx-autosar.mp4">Download the video (MP4)</a>
+      </video>
+      <figcaption id="ai-video-caption">An agent in Theia AI builds an AUTOSAR-style model in a GLSP diagram editor from a specification, through domain operations. (1:23, no audio)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="migration">
+  <div class="grid migration-teaser">
+    <div class="prose" style="--span: 8">
+      <h2 id="migration">Coming from Eclipse RCP and EMF</h2>
+      <p>Each part of an RCP modeling tool has a counterpart in this stack: the EMF metamodel becomes a Langium grammar, GEF or Sirius diagrams become web diagrams, property views become forms, and the workbench becomes Theia, VS Code or a web app. Headless logic such as generators can keep running as a CLI or a service.</p>
+      <p>If your EMF models cannot move yet, the EMF Model Server makes them available to web editors in the meantime.</p>
+      <p><a href="migration/">Migrating from Eclipse RCP and EMF</a></p>
+    </div>
+    <div class="migration-teaser__logo" style="--span: 4">
+      <img src="assets/img/eclipse-built-on.png" width="959" height="318" loading="lazy" decoding="async" alt="Built on Eclipse">
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="path">
+  <h2 id="path">Which component fits</h2>
+  <p class="path__lead">Most new tools and migrations start with Hydranium. Model Hub and the EMF Model Server cover narrower cases.</p>
+  <!-- include: path-decision -->
+  <p class="next-links"><a href="components/">All components</a> <a href="architecture/">How the architecture works</a></p>
+</section>
+
+<!-- include: support-band -->

@@ -1,0 +1,206 @@
+<!---
+title: AI agents in modeling tools: CLI, skills and MCP
+description: How coding agents and AI assistants work on models built with EMF Cloud: hydranium-cli with agent skills, the GLSP MCP server, and domain MCP tools.
+nav: ai
+--->
+<section class="page-head wrap" aria-labelledby="page-title">
+  <h1 id="page-title">AI agents and MCP tools on the same model as your users</h1>
+  <p class="lead">People work on a model in the editors, and AI agents increasingly work on it on someone's behalf. An agent needs exact answers about the model, for example which references resolve and which documents fail validation. It also needs to change the model through the same operations as a person, so that the result can be checked and undone.</p>
+  <ul class="page-toc">
+    <li><a href="#cli">From the terminal: <code>hydranium-cli</code> and skills</a></li>
+    <li><a href="#mcp">In the diagram: the GLSP MCP server</a></li>
+    <li><a href="#domain">In your domain: MCP tools on the data API</a></li>
+    <li><a href="#review">People review what the agent did</a></li>
+  </ul>
+</section>
+
+<section class="section wrap" aria-labelledby="cli">
+  <div class="grid">
+    <div class="prose" style="--span: 6">
+      <h2 id="cli">From the terminal: <code>hydranium-cli</code></h2>
+      <p>Coding agents such as Claude Code or Codex work in a terminal. <code>hydranium-cli</code> gives them the same view of a project that the language server has, with no editor running.</p>
+      <ul>
+        <li><code>validate</code> reports problems with their positions and exits non-zero, so the same check runs in CI.</li>
+        <li><code>reflect</code> prints the grammar's types, terminals and cross-references. <code>model-docs</code> writes a Markdown reference of the language.</li>
+        <li>The data-server commands spawn your data head, then list projects and read, create, save or watch documents. They print JSON that a script or an agent can parse.</li>
+      </ul>
+      <p>A workspace has one writer. <code>create</code>, <code>save</code> and <code>delete</code> start a data server of their own, so run them only on a workspace no editor has open.</p>
+    </div>
+    <div class="code-block" style="--span: 6">
+      <p class="code-block__title">In a project created by npx @hydranium/cli init</p>
+      <pre><code>npx hydranium-cli validate ./workspace
+npx hydranium-cli reflect
+npx hydranium-cli lint-grammar
+npx hydranium-cli model-docs --out-file model-reference.md
+npx hydranium-cli projects \
+  --server "node ./server/lib/data-server-main.js ./workspace"</code></pre>
+    </div>
+  </div>
+
+  <div class="grid skills">
+    <div class="prose" style="--span: 6">
+      <h3>Skills for coding agents</h3>
+      <p><code>init</code> can install skills, the project-local instructions a coding agent reads. The <code>hydranium-profiling</code> skill interprets performance captures. The Langium skill, maintained upstream, covers grammar and runtime work. You commit the skill directories with <code>skills-lock.json</code>, which records their source and content hash.</p>
+      <p><code>check-skills</code> compares a skill's declared requirements with the packages you have installed. It answers compatible, incompatible or unverified, and fails on the last two, so you can gate it in CI.</p>
+    </div>
+    <div class="code-block" style="--span: 6">
+      <p class="code-block__title">Scaffold with skills, then check them</p>
+      <pre><code>npx @hydranium/cli init ./my-lang --name MyLang \
+  --skills hydranium-profiling,langium --agents codex,claude-code
+
+npx hydranium-cli check-skills --from server</code></pre>
+    </div>
+  </div>
+  <p class="next-links"><a href="../documentation/hydranium/guides/coding-agent-skills/">Coding-agent skills guide</a> <a href="../documentation/hydranium/adopting/getting-started/">Get started with Hydranium</a></p>
+</section>
+
+<section class="section wrap" aria-labelledby="mcp">
+  <div class="grid mcp-intro">
+    <div class="prose" style="--span: 6">
+      <h2 id="mcp">In the diagram: the GLSP MCP server</h2>
+      <p>Eclipse GLSP ships an MCP server for its diagram servers. Any MCP client can use it, for example Claude, GitHub Copilot in VS Code, Theia AI or the MCP Inspector. One MCP server runs per GLSP server and works on the same client sessions as the open diagram editors.</p>
+      <p>The videos on this page show GLSP's own examples. Hydranium's diagram head runs on the same GLSP server, but Hydranium does not enable the MCP server by default.</p>
+      <p>The write tools dispatch the GLSP operations a person triggers in the editor. They run on the same command stack as human edits, so undo, integrity checks and validation apply to agent edits too. By default there is no tool that applies an arbitrary operation.</p>
+      <p>To use the terms of your domain in the output, you subclass the model serializer, the label provider and the element-types provider. A custom tool extends <code>AbstractMcpToolHandler</code>, and resources and prompts follow the same pattern.</p>
+      <p>The server binds to loopback and validates the <code>Host</code> header. It has no authentication, so it is meant for trusted local processes.</p>
+    </div>
+    <figure class="figure mcp-arch" style="--span: 6">
+      <div class="sch-scroll" tabindex="0" role="region" aria-label="GLSP MCP architecture figure, scrolls sideways on small screens">
+      <svg class="sch" viewBox="0 0 560 340" width="560" height="340" role="img" aria-labelledby="mcp-arch-title">
+        <title id="mcp-arch-title">GLSP MCP architecture: an AI agent uses an MCP client such as Theia, VS Code or Claude, which talks MCP over HTTP to the MCP server inside the GLSP server process. There is one MCP server per GLSP server. It operates on the client sessions, one per open diagram, which the GLSP client also talks to over the GLSP protocol.</title>
+        <defs>
+          <marker id="mcp-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sch__tip" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="sch__host" x="236" y="8" width="316" height="324" rx="6"/>
+        <text class="sch__label" x="252" y="32">GLSP server process</text>
+        <rect class="sch__host" x="252" y="46" width="284" height="272" rx="6"/>
+        <text class="sch__label" x="268" y="70">GLSP server, one per connected app</text>
+
+        <rect class="sch__editor" x="8" y="40" width="176" height="56" rx="4"/>
+        <text class="sch__b" x="96" y="73" text-anchor="middle">AI agent or LLM</text>
+        <rect class="sch__editor" x="8" y="130" width="176" height="64" rx="4"/>
+        <text class="sch__b" x="96" y="157" text-anchor="middle">MCP client</text>
+        <text class="sch__s" x="96" y="177" text-anchor="middle">Theia, VS Code, Claude</text>
+        <rect class="sch__editor" x="8" y="240" width="176" height="64" rx="4"/>
+        <text class="sch__b" x="96" y="267" text-anchor="middle">GLSP client</text>
+        <text class="sch__s" x="96" y="287" text-anchor="middle">diagram editor</text>
+
+        <rect class="sch__server" x="296" y="130" width="196" height="64" rx="4"/>
+        <text class="sch__b" x="394" y="157" text-anchor="middle">MCP server</text>
+        <text class="sch__s" x="394" y="177" text-anchor="middle">one per GLSP server</text>
+        <rect class="sch__editor" x="296" y="240" width="196" height="64" rx="4"/>
+        <text class="sch__b" x="394" y="267" text-anchor="middle">Client sessions</text>
+        <text class="sch__s" x="394" y="287" text-anchor="middle">one per open diagram</text>
+
+        <g class="sch__edge">
+          <line x1="96" y1="98" x2="96" y2="128" marker-end="url(#mcp-tip)"/>
+          <line x1="186" y1="162" x2="294" y2="162" marker-start="url(#mcp-tip)" marker-end="url(#mcp-tip)"/>
+          <line x1="186" y1="272" x2="294" y2="272" marker-start="url(#mcp-tip)" marker-end="url(#mcp-tip)"/>
+          <line x1="394" y1="196" x2="394" y2="238" marker-end="url(#mcp-tip)"/>
+        </g>
+        <text class="sch__s" x="106" y="118">uses</text>
+        <text class="sch__s" x="212" y="154" text-anchor="middle">MCP</text>
+        <text class="sch__s" x="212" y="264" text-anchor="middle">GLSP</text>
+        <text class="sch__s" x="404" y="222">operates on sessions</text>
+      </svg>
+      </div>
+      <figcaption>The MCP server sits next to the diagram sessions in the GLSP server process.</figcaption>
+    </figure>
+  </div>
+  <h3 class="mcp-tools__title">The tools</h3>
+  <dl class="props mcp-tools">
+    <dt>Read</dt><dd>Inspect the model as compact Markdown, query and count elements, list the element types an agent may create</dd>
+    <dt>Write</dt><dd>Create, modify and delete nodes and edges, undo and redo, save</dd>
+    <dt>Check</dt><dd>Validate the diagram and get the same markers the Problems view shows</dd>
+    <dt>View</dt><dd>Auto-layout, move the viewport, set the selection, render PNG or SVG snapshots as resources</dd>
+    <dt>Prompts</dt><dd>Reusable task templates, such as describing a diagram, that you can extend</dd>
+  </dl>
+
+  <h3 class="videos__title">Four integrations</h3>
+  <div class="videos">
+    <figure class="figure">
+      <video controls muted playsinline preload="none" width="1600" height="881" poster="../assets/img/shots/mcp-theia-poster.webp" aria-describedby="v-theia">
+        <source src="../assets/video/mcp-theia.mp4" type="video/mp4">
+        <a href="../assets/video/mcp-theia.mp4">Download the Theia video (MP4)</a>
+      </video>
+      <figcaption id="v-theia">In Theia, there is nothing to configure: Theia registers every GLSP server's MCP endpoint with Theia AI on startup. The agent describes the open workflow and adds four tasks. (1:31, no audio)</figcaption>
+    </figure>
+    <figure class="figure">
+      <video controls muted playsinline preload="none" width="1600" height="881" poster="../assets/img/shots/mcp-vscode-poster.webp" aria-describedby="v-vscode">
+        <source src="../assets/video/mcp-vscode.mp4" type="video/mp4">
+        <a href="../assets/video/mcp-vscode.mp4">Download the VS Code video (MP4)</a>
+      </video>
+      <figcaption id="v-vscode">In VS Code, the GLSP extension registers an MCP server provider next to its diagram editor. Here the chat explains the diagram and renders it. (0:29, no audio)</figcaption>
+    </figure>
+    <figure class="figure">
+      <video controls muted playsinline preload="none" width="1600" height="881" poster="../assets/img/shots/mcp-standalone-poster.webp" aria-describedby="v-standalone">
+        <source src="../assets/video/mcp-standalone.mp4" type="video/mp4">
+        <a href="../assets/video/mcp-standalone.mp4">Download the standalone video (MP4)</a>
+      </video>
+      <figcaption id="v-standalone">For standalone use, the GLSP node launcher announces the MCP endpoint, and you configure it in a client such as Claude Code. (0:41, no audio)</figcaption>
+    </figure>
+    <figure class="figure">
+      <video controls muted playsinline preload="none" width="1600" height="881" poster="../assets/img/shots/mcp-browser-poster.webp" aria-describedby="v-browser">
+        <source src="../assets/video/mcp-browser.mp4" type="video/mp4">
+        <a href="../assets/video/mcp-browser.mp4">Download the browser video (MP4)</a>
+      </video>
+      <figcaption id="v-browser">In the browser, the MCP handler runs in a web worker and is reached same-origin through a service worker, with no Node server. (0:40, no audio)</figcaption>
+    </figure>
+  </div>
+  <p class="mcp-note muted">The GLSP MCP server came out of a research project with the Business Informatics Group at TU Wien, partly funded by the Austrian Research Promotion Agency (FFG, Bridge project 925707). The paper is accepted at MODELS 2026.</p>
+  <p class="next-links"><a href="https://eclipse.dev/glsp/documentation/mcp/">GLSP MCP documentation</a> <a href="https://github.com/eclipse-glsp/glsp-server-node/tree/main/packages/server-mcp">server-mcp package on GitHub</a></p>
+</section>
+
+<section class="section wrap" aria-labelledby="domain">
+  <div class="grid">
+    <div class="prose" style="--span: 7">
+      <h2 id="domain">In your domain: MCP tools on the data API</h2>
+      <p>The GLSP tools work on nodes and edges, while your users think in components, ports, requirements or process steps. For such domain tasks, you write MCP tools of your own on the typed data API, which reads and writes the same live model as the editors. Such tools usually fall into these groups:</p>
+      <ul>
+        <li>Domain queries, for example which components use a given interface</li>
+        <li>Domain actions that make one meaningful change, such as connecting two components with matching ports</li>
+        <li>Validation summaries that report the open problems of a model in a form an agent can act on</li>
+      </ul>
+      <p>Hydranium does not ship an MCP server. A custom head is one way to add one, since it runs in the server process next to the other heads.</p>
+    </div>
+    <div class="prose domain-advice" style="--span: 5">
+      <h3>What agents need from an API</h3>
+      <p>A deterministic, general API works well as the core, with a narrower agent layer on top. That layer adds what a human-facing API rarely has:</p>
+      <ul>
+        <li>structured output that a client can parse</li>
+        <li>filtering, so results do not flood the context window</li>
+        <li>a dry run or a confirmation step before an irreversible change</li>
+        <li>errors that point the agent to a call that works</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="review">
+  <div class="grid">
+    <div class="prose" style="--span: 5">
+      <h2 id="review">People review what the agent did</h2>
+      <p>When an agent does the work, the person's job moves from creating the change to reviewing it. A diagram the domain experts already know is a good place for that review.</p>
+      <p>From a system specification, an agent in Theia AI builds an AUTOSAR-style model in a GLSP editor through domain operations, then answers questions about it and changes it on request. The engineer can inspect each change in the diagram right away.</p>
+      <p><a href="https://eclipsesource.com/blog/2026/10/13/ai-for-autosar-modeling-our-ocx-demo/">AI for AUTOSAR modeling: our OCX demo</a></p>
+    </div>
+    <figure class="figure" style="--span: 7">
+      <video controls muted playsinline preload="none" width="1600" height="900" poster="../assets/img/shots/ocx-autosar-poster.webp" aria-describedby="v-ocx">
+        <source src="../assets/video/ocx-autosar.mp4" type="video/mp4">
+        <a href="../assets/video/ocx-autosar.mp4">Download the OCX demo video (MP4)</a>
+      </video>
+      <figcaption id="v-ocx">An agent builds an AUTOSAR-style behavior diagram from a specification. The chat reports 7 function blocks, 23 ports and 8 connections. (1:23, no audio)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="read">
+  <h2 id="read">Further reading</h2>
+  <ul class="built-on reading">
+    <li><a href="https://eclipsesource.com/blog/2026/06/18/glsp-meets-model-context-protocol/">Teaching diagrams to talk: GLSP meets the Model Context Protocol</a> <span class="muted">Tools, architecture and the four integrations in detail.</span></li>
+    <li><a href="https://eclipsesource.com/blog/2026/09/23/how-to-build-tools-and-ides-in-2026/">How to build tools and IDEs in 2026</a> <span class="muted">Designing a tool for humans and agents, and review-centric UX.</span></li>
+    <li><a href="../documentation/hydranium/">Hydranium documentation</a> <span class="muted">Getting started, concepts and guides, such as the one on coding-agent skills.</span></li>
+  </ul>
+</section>
+
+<!-- include: support-band -->

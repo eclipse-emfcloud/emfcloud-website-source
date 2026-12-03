@@ -1,0 +1,9 @@
+{
+  "name": "emfcloud-website-capture",
+  "private": true,
+  "type": "module",
+  "description": "Playwright for the manual capture scripts. Kept apart so CI, Netlify and the deploy never install it: npm install --prefix scripts/capture",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
