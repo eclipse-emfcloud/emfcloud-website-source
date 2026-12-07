@@ -1,2 +1,5 @@
 public/
-resources/
+revamp-input/
+node_modules/
+.cache/
+.playwright-mcp/

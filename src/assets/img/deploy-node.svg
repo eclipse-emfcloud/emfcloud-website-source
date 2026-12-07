@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" role="img" aria-labelledby="t">
+  <title id="t">Deployment with a Node process: VS Code or Theia start one language server, which reads and writes the model files on disk</title>
+  <style>
+    svg { color-scheme: light dark; }
+    .bg { fill: light-dark(#FFFFFF, #16202F); }
+    text { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; fill: light-dark(#152033, #E3E8EF); }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+    .small { font-size: 14px; fill: light-dark(#4F5B6E, #A3AEBD); }
+    .label { font-size: 14px; font-weight: 600; fill: light-dark(#4F5B6E, #A3AEBD); }
+    .b { font-weight: 600; }
+    .box { fill: light-dark(#FFFFFF, #16202F); stroke: light-dark(#7E8DA2, #6B7A90); stroke-width: 1.5; }
+    .host { fill: light-dark(#F5F7FA, #0F1724); stroke: light-dark(#7E8DA2, #6B7A90); stroke-width: 1.5; }
+    .head { fill: light-dark(#E6F1F8, #18324A); stroke: light-dark(#1F7FB8, #5BB3E6); stroke-width: 1.5; }
+    .layer { fill: light-dark(#EEF1F5, #1B2738); stroke: light-dark(#D5DCE6, #2B3A50); stroke-width: 1; }
+    .edge { stroke: light-dark(#7E8DA2, #6B7A90); stroke-width: 1.5; fill: none; }
+    .tip { fill: light-dark(#7E8DA2, #6B7A90); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="tip" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="720" height="520"/>
+
+  <!-- VS Code host -->
+  <rect class="host" x="16" y="16" width="336" height="176" rx="6"/>
+  <text class="b" x="32" y="42">VS Code</text>
+  <rect class="box" x="32" y="56" width="140" height="56" rx="4"/>
+  <text x="46" y="80">Text editor</text>
+  <text class="small" x="46" y="100">language client</text>
+  <rect class="box" x="188" y="56" width="148" height="56" rx="4"/>
+  <text x="202" y="80">Webviews</text>
+  <text class="small" x="202" y="100">diagram, forms</text>
+  <rect class="layer" x="32" y="124" width="304" height="52" rx="3"/>
+  <text class="b" x="46" y="146">Extension host</text>
+  <text class="small" x="46" y="166">forks the server, relays to webviews</text>
+
+  <!-- Theia host -->
+  <rect class="host" x="368" y="16" width="336" height="176" rx="6"/>
+  <text class="b" x="384" y="42">Eclipse Theia</text>
+  <text class="small" x="500" y="42">browser or Electron</text>
+  <rect class="box" x="384" y="56" width="304" height="56" rx="4"/>
+  <text x="398" y="80">Frontend</text>
+  <text class="small" x="398" y="100">text, diagram and form editors</text>
+  <rect class="layer" x="384" y="124" width="304" height="52" rx="3"/>
+  <text class="b" x="398" y="146">Backend</text>
+  <text class="small" x="398" y="166">forwards each head to its socket</text>
+
+  <!-- Connections -->
+  <line class="edge" x1="120" y1="176" x2="120" y2="248" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line class="edge" x1="250" y1="176" x2="250" y2="248" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="small" x="128" y="222">LSP, IPC</text>
+  <text class="small" x="258" y="222">data, GLSP</text>
+  <text class="small" x="258" y="240">sockets</text>
+  <line class="edge" x1="470" y1="176" x2="470" y2="248" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line class="edge" x1="600" y1="176" x2="600" y2="248" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="small" x="478" y="222">LSP, IPC</text>
+  <text class="small" x="608" y="222">data, GLSP</text>
+  <text class="small" x="608" y="240">sockets</text>
+
+  <!-- Server -->
+  <rect class="host" x="16" y="248" width="688" height="168" rx="6"/>
+  <text class="label" x="32" y="404">One language server: a Node process per workspace</text>
+  <rect class="head" x="32" y="264" width="208" height="48" rx="4"/>
+  <text class="b" x="48" y="294">LSP head</text>
+  <rect class="head" x="256" y="264" width="208" height="48" rx="4"/>
+  <text class="b" x="272" y="294">Data API head</text>
+  <rect class="head" x="480" y="264" width="208" height="48" rx="4"/>
+  <text class="b" x="496" y="294">GLSP head</text>
+  <rect class="layer" x="32" y="328" width="656" height="48" rx="3"/>
+  <text class="b" x="48" y="358">Shared Langium workspace</text>
+
+  <!-- Files -->
+  <line class="edge" x1="360" y1="416" x2="360" y2="456" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="small" x="372" y="442">read and write</text>
+  <rect class="box" x="16" y="458" width="688" height="46" rx="4"/>
+  <text class="b" x="32" y="486">Model files on disk</text>
+  <text class="mono" x="210" y="486">.domain  .process  .layout</text>
+</svg>

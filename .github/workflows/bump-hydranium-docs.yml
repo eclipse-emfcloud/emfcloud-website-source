@@ -1,0 +1,78 @@
+# Moves the pinned Hydranium docs (hydranium.ref) to a new commit and opens a PR.
+# Run it by hand from the Actions tab. Leave `ref` empty to use hydranium main.
+#
+# A pull request opened with the default GITHUB_TOKEN does not start other workflows, so
+# ci.yml does not run on it. That is why this job runs `npm test` and `npm run build` itself.
+# For CI on the PR as well, add a BUMP_TOKEN secret (a PAT or GitHub App token with
+# contents and pull-requests write access); it is used when present.
+# The repository setting "Allow GitHub Actions to create and approve pull requests"
+# (Settings > Actions > General) must be enabled when only GITHUB_TOKEN is used.
+name: Bump Hydranium docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Hydranium branch, tag or commit to pin (default: main HEAD)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Resolve Hydranium ref
+        id: ref
+        env:
+          INPUT_REF: ${{ inputs.ref }}
+        run: |
+          old="$(tr -d '[:space:]' < hydranium.ref)"
+          req="${INPUT_REF:-main}"
+          repo=https://github.com/eclipse-emfcloud/hydranium
+          if printf '%s' "$req" | grep -Eq '^[0-9a-f]{40}$'; then
+            new="$req"
+          else
+            # Anchored lookup: peeled tag first, then tag, then branch.
+            refs="$(git ls-remote "$repo" -- "refs/heads/$req" "refs/tags/$req" "refs/tags/$req^{}")"
+            new="$(printf '%s\n' "$refs" | awk '/\^\{\}$/ {print $1; exit}')"
+            [ -n "$new" ] || new="$(printf '%s\n' "$refs" | awk 'NF {print $1; exit}')"
+          fi
+          if [ -z "$new" ]; then
+            echo "Could not resolve '$req' in eclipse-emfcloud/hydranium" >&2
+            exit 1
+          fi
+          echo "old=$old" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          echo "short=${new:0:7}" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$new" > hydranium.ref
+
+      - run: npm ci
+      - name: Test and build with the new docs
+        run: |
+          npm test
+          npm run build
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
+        with:
+          token: ${{ secrets.BUMP_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: bump-hydranium-docs
+          add-paths: hydranium.ref
+          commit-message: "docs: update Hydranium docs to ${{ steps.ref.outputs.short }}"
+          title: "Update Hydranium docs to ${{ steps.ref.outputs.short }}"
+          body: |
+            Moves `hydranium.ref` to `${{ steps.ref.outputs.new }}`.
+
+            Changes: https://github.com/eclipse-emfcloud/hydranium/compare/${{ steps.ref.outputs.old }}...${{ steps.ref.outputs.new }}
+
+            `npm run build` passed with the new docs.

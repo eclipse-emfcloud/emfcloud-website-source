@@ -1,0 +1,175 @@
+<!---
+title: Style guide
+description: Tokens and components of the EMF Cloud website.
+noindex: true
+dev: true
+--->
+<div class="wrap section">
+  <div class="prose">
+    <h1>Style guide</h1>
+    <p class="lead">Tokens and building blocks for pages on this site. Not linked from the navigation and not indexed.</p>
+  </div>
+</div>
+
+<section class="wrap section" aria-labelledby="sg-color">
+  <h2 id="sg-color">Color</h2>
+  <p class="muted sg-note">Each swatch follows the active theme. Contrast is measured against Paper.</p>
+  <ul class="sg-swatches">
+    <li><span class="sg-chip" style="background: var(--ink)"></span><b>Ink</b> <code>--ink</code><br><span class="muted">#152033 / #E3E8EF. Text. 15.2 / 14.6</span></li>
+    <li><span class="sg-chip" style="background: var(--paper)"></span><b>Paper</b> <code>--paper</code><br><span class="muted">#F5F7FA / #0F1724. Page background</span></li>
+    <li><span class="sg-chip" style="background: var(--surface)"></span><b>Surface</b> <code>--surface</code><br><span class="muted">#FFFFFF / #16202F. Code, tables, figures</span></li>
+    <li><span class="sg-chip" style="background: var(--surface-2)"></span><b>Surface 2</b> <code>--surface-2</code><br><span class="muted">#EEF1F5 / #1B2738. Table heads, inline code</span></li>
+    <li><span class="sg-chip" style="background: var(--line)"></span><b>Line</b> <code>--line</code><br><span class="muted">#D5DCE6 / #2B3A50. Rules, frames, diagram edges</span></li>
+    <li><span class="sg-chip" style="background: var(--line-strong)"></span><b>Line strong</b> <code>--line-strong</code><br><span class="muted">#7E8DA2 / #6B7A90. Control borders. 3.2 / 4.1</span></li>
+    <li><span class="sg-chip" style="background: var(--muted)"></span><b>Muted</b> <code>--muted</code><br><span class="muted">#4F5B6E / #A3AEBD. Secondary text. 6.4 / 8.0</span></li>
+    <li><span class="sg-chip" style="background: var(--blue)"></span><b>Model blue</b> <code>--blue</code><br><span class="muted">#1F7FB8 / #5BB3E6. Accents, focus. 4.1 / 7.7</span></li>
+    <li><span class="sg-chip" style="background: var(--link)"></span><b>Link</b> <code>--link</code><br><span class="muted">#1A70A3 / #5BB3E6. Link text, primary button. 5.0 / 7.7</span></li>
+    <li><span class="sg-chip" style="background: var(--amber)"></span><b>Sync amber</b> <code>--amber</code><br><span class="muted">#C98A00. Marks a change that just happened</span></li>
+  </ul>
+</section>
+
+<section class="wrap section" aria-labelledby="sg-type">
+  <h2 id="sg-type">Type</h2>
+  <div class="grid sg-type">
+    <div style="--span: 7">
+      <p class="sg-specimen" style="font-size: var(--step-5)">Heading 1, 52px</p>
+      <p class="sg-specimen" style="font-size: var(--step-4)">Heading 1 on docs, 41px</p>
+      <p class="sg-specimen" style="font-size: var(--step-3)">Heading 2, 33px</p>
+      <p class="sg-specimen" style="font-size: var(--step-2)">Heading 3, 27px</p>
+      <p class="sg-specimen" style="font-size: var(--step-1)">Heading 4, 21px</p>
+      <p>Body, IBM Plex Sans 17px on 1.6 line height.</p>
+      <p style="font-size: var(--step--1)" class="muted">Small, 13.6px, captions and meta</p>
+      <p><code>IBM Plex Mono</code> for code, CLI commands and model keys.</p>
+    </div>
+    <div class="prose" style="--span: 5">
+      <p>Plex Sans comes in 400, <em>400 italic</em>, <strong style="font-weight: 500">500</strong> and <strong>600</strong>. Headings use 600, nav and buttons 500.</p>
+      <p>Highlight a value that just changed with <mark>Sync amber</mark>, as the hero does when a rename propagates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="sg-prose">
+  <h2 id="sg-prose">Prose</h2>
+  <div class="prose">
+    <p>Wrap running text in <code>.prose</code>. It limits the line length to 70 characters and sets the vertical rhythm between paragraphs, lists and headings. Links look like <a href="#sg-prose">this link to the section</a>.</p>
+    <h3>Heading 3 inside prose</h3>
+    <p>A Hydranium language starts from a Langium grammar. The generator produces the model types, the language server and the diagram and form contributions.</p>
+    <ul>
+      <li>Text editor with validation and completion</li>
+      <li>Diagram editor built on Eclipse GLSP</li>
+      <li>Form editor built on JSON Forms</li>
+    </ul>
+    <h4>Heading 4 inside prose</h4>
+    <ol>
+      <li>Run <code>npx @hydranium/cli init</code>.</li>
+      <li>Open the generated workspace in VS Code.</li>
+      <li>Press <kbd>F5</kbd> to start the extension host.</li>
+    </ol>
+    <blockquote><p>A quotation from a user or a design document.</p></blockquote>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="sg-buttons">
+  <h2 id="sg-buttons">Buttons</h2>
+  <div class="btn-row sg-block">
+    <a class="btn" href="#sg-buttons">Get started</a>
+    <a class="btn btn--secondary" href="#sg-buttons">Read the architecture</a>
+    <button class="btn btn--secondary" type="button">Button element</button>
+  </div>
+  <p class="muted sg-note"><code>.btn</code> for the one primary action of a section, <code>.btn--secondary</code> for the rest. Group them in <code>.btn-row</code>.</p>
+</section>
+
+<section class="wrap section" aria-labelledby="sg-code">
+  <h2 id="sg-code">Code</h2>
+  <div class="grid">
+    <div class="code-block" style="--span: 7">
+      <p class="code-block__title">coffee.langium</p>
+      <pre class="shiki"><code><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">grammar</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Coffee</span>
+
+<span style="--shiki-light:#D73A49;--shiki-dark:#F97583">entry</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Machine</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span>
+<span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    'machine'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> name=ID </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'{'</span>
+<span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        components+=Component*</span>
+<span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    '}'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span>
+
+<span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// a component has a name and a kind</span>
+<span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span>
+<span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    kind=(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'brewer'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> | </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'grinder'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) name=ID;</span></code></pre>
+    </div>
+    <div style="--span: 5" class="prose">
+      <p>Markdown code is highlighted by Shiki at build time with a light and a dark theme. Wrap blocks in <code>.code-block</code>; an optional <code>.code-block__title</code> names the file. The copy button is added by script.</p>
+      <div class="code-block"><pre><code>npx @hydranium/cli init</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="sg-tables">
+  <h2 id="sg-tables">Tables and property sheets</h2>
+  <div class="grid">
+    <div style="--span: 7">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="sg-table-caption">
+        <table>
+          <caption id="sg-table-caption">Where the editors run</caption>
+          <thead>
+            <tr><th scope="col">Host</th><th scope="col">Model location</th><th scope="col">Text</th><th scope="col">Diagram</th><th scope="col">Form</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">VS Code</th><td>Extension host</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Eclipse Theia</th><td>Backend</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Web app</th><td>Browser worker</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="--span: 5">
+      <dl class="props">
+        <dt>name</dt><dd>Brewer</dd>
+        <dt>kind</dt><dd><code>brewer</code></dd>
+        <dt>container</dt><dd>Machine <code>Espresso</code></dd>
+        <dt>references</dt><dd>2 incoming</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="muted sg-note">Tables always sit in <code>.table-scroll</code> so they scroll sideways on small screens. <code>dl.props</code> shows key and value pairs like an inspector.</p>
+</section>
+
+<section class="wrap section" aria-labelledby="sg-callouts">
+  <h2 id="sg-callouts">Callouts</h2>
+  <div class="prose">
+    <div class="callout">
+      <p class="callout__title">Note</p>
+      <p>Hydranium is alpha. The API still changes between releases, so pin exact versions.</p>
+    </div>
+    <div class="callout callout--warning">
+      <p class="callout__title">Breaking change</p>
+      <p>Use the warning variant only when the reader can lose work or break a build.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="sg-figures">
+  <h2 id="sg-figures">Figures</h2>
+  <div class="grid">
+    <figure class="figure figure--grid" style="--span: 7">
+      <svg viewBox="0 0 480 200" role="img" aria-labelledby="sg-fig-title">
+        <title id="sg-fig-title">A machine node containing a brewer and a grinder, connected by an edge</title>
+        <g fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.25">
+          <rect x="24" y="24" width="432" height="152" rx="3"/>
+          <rect x="64" y="84" width="140" height="56" rx="3"/>
+          <rect x="284" y="84" width="140" height="56" rx="3" stroke="var(--amber)" stroke-width="2"/>
+        </g>
+        <path d="M204 112 H284" stroke="var(--line-strong)" stroke-width="1.25" fill="none"/>
+        <path d="M276 107 L284 112 L276 117" fill="none" stroke="var(--line-strong)" stroke-width="1.25"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--ink)">
+          <text x="40" y="50">Machine Espresso</text>
+          <text x="80" y="117">Grinder</text>
+          <text x="300" y="117">Brewer</text>
+        </g>
+      </svg>
+      <figcaption>A <code>.figure--grid</code> puts diagrams on schematic paper. The amber outline marks the element that just changed.</figcaption>
+    </figure>
+    <figure class="figure" style="--span: 5">
+      <img src="../assets/img/logo.png" alt="The EMF Cloud logo, a cloud outline around the letters emf" width="400" height="233" loading="lazy" class="sg-plain-img">
+      <figcaption>A plain <code>.figure</code> frames screenshots and images.</figcaption>
+    </figure>
+  </div>
+</section>
